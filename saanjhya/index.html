@@ -261,19 +261,28 @@ button:focus-visible,a:focus-visible{outline:1px solid #000;outline-offset:3px;b
 <script>
 (function(){
 "use strict";
-var CUTS=["assets/swap-m1-shirt.webp","assets/swap-m3-dress.webp","assets/swap-m5-shirt.webp","assets/swap-m8-dress.webp","assets/swap-m1-dress.webp","assets/swap-m3-shirt.webp"];
+var CUTS=["assets/swap-m1-shirt.webp","assets/swap-m3-dress.webp","assets/swap2-asmani.webp","assets/swap2-chandni.webp","assets/swap2-ybloom.webp","assets/swap2-polka.webp"];
 function px(f,w){return f}
 var CLOTH=["S","M","L","XL"];
 var SHIRT_FEATS=["Classic collar, button closure","Hand block lemon print","Comfortable, easy fit"];
 var DRESS_FEATS=["Hand block printed","Belted waist, easy fit","Small-batch — when it's gone, it's gone"];
 var SHIRT_TAGS=[[48,31],[40,44],[56,58]], DRESS_TAGS=[[48,31],[42,46],[52,58]];
+var KURTI=["S","M","L","XL","2XL"];
+var ASMANI_FEATS=["Dreamy blue hues","Tie-front top, bell sleeves","Airy linen comfort"];
+var ASMANI_TAGS=[[50,30],[68,44],[50,62]];
+var CHANDNI_FEATS=["Pure white linen","Bell sleeves, shell trim","Flared hem, shell edge"];
+var CHANDNI_TAGS=[[50,30],[70,42],[50,66]];
+var YBLOOM_FEATS=["One-shoulder cut","Smocked waist","Breathable cotton \u2014 has pockets"];
+var YBLOOM_TAGS=[[54,24],[48,44],[52,60]];
+var POLKA_FEATS=["One-shoulder drape","Timeless black polka dots","Fitted waist, easy flare"];
+var POLKA_TAGS=[[54,24],[48,46],[52,62]];
 var LOOKS=[
 {name:"Lemon Print Shirt",foot:.0501,tags:SHIRT_TAGS,feats:SHIRT_FEATS,item:{name:"Lemon Print Shirt",kind:"Shirt",sizes:CLOTH,thumb:"assets/swap-m1-shirt.webp"}},
 {name:"Floral Day Dress",foot:.0656,tags:DRESS_TAGS,feats:DRESS_FEATS,item:{name:"Floral Day Dress",kind:"Dress",sizes:CLOTH,thumb:"assets/swap-m3-dress.webp"}},
-{name:"The Perfect Desi Fit",foot:.065,tags:SHIRT_TAGS,feats:SHIRT_FEATS,item:{name:"Lemon Print Shirt",kind:"Shirt",sizes:CLOTH,thumb:"assets/swap-m5-shirt.webp"}},
-{name:"Worn Anywhere",foot:.0588,tags:DRESS_TAGS,feats:DRESS_FEATS,item:{name:"Floral Day Dress",kind:"Dress",sizes:CLOTH,thumb:"assets/swap-m8-dress.webp"}},
-{name:"Small-Batch Design",foot:.0501,tags:DRESS_TAGS,feats:DRESS_FEATS,item:{name:"Floral Day Dress",kind:"Dress",sizes:CLOTH,thumb:"assets/swap-m1-dress.webp"}},
-{name:"Everyday Moments",foot:.0656,tags:SHIRT_TAGS,feats:SHIRT_FEATS,item:{name:"Lemon Print Shirt",kind:"Shirt",sizes:CLOTH,thumb:"assets/swap-m3-shirt.webp"}}
+{name:"Asmani Linen Co-Ord Set",foot:.065,tags:ASMANI_TAGS,feats:ASMANI_FEATS,item:{name:"Asmani Linen Co-Ord Set",kind:"Co-ord Set",sizes:CLOTH,thumb:"assets/swap2-asmani.webp"}},
+{name:"Chandni Linen Kurti",foot:.0588,tags:CHANDNI_TAGS,feats:CHANDNI_FEATS,item:{name:"Chandni Linen Kurti",kind:"Kurti Set",sizes:KURTI,thumb:"assets/swap2-chandni.webp"}},
+{name:"Yellow Bloom Dress",foot:.0501,tags:YBLOOM_TAGS,feats:YBLOOM_FEATS,item:{name:"Yellow Bloom Dress",kind:"Dress",sizes:CLOTH,thumb:"assets/swap2-ybloom.webp"}},
+{name:"Polka Dress",foot:.0656,tags:POLKA_TAGS,feats:POLKA_FEATS,item:{name:"Polka Dress",kind:"Dress",sizes:CLOTH,thumb:"assets/swap2-polka.webp"}}
 ];
 var N=LOOKS.length;
 function pad(n){return (n<10?"0":"")+n}
