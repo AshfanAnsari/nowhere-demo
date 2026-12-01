@@ -55,7 +55,7 @@ button:focus-visible,a:focus-visible{outline:1px solid #20260E;outline-offset:3p
 .loop{position:absolute;left:50%;top:var(--loop-y,50%);transform:translate(-50%,-50%);text-align:center;pointer-events:none;z-index:1;width:min(92vw,900px)}
 .loop,.loop__ring{transition:opacity .5s var(--ease)}
 .deck.is-grid .loop,.deck.is-grid .loop__ring{opacity:0}
-.loop__title{font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(42px,6.6vw,88px);line-height:1.02;letter-spacing:-.01em}
+.loop__title{font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(30px,4.2vw,60px);line-height:1.04;letter-spacing:-.01em}
 .loop__sub{margin-top:14px;color:var(--muted)}
 .deck__crowd{position:absolute;inset:0;z-index:1;transition:opacity .7s var(--ease) .2s}
 .deck__labels{position:absolute;inset:0;z-index:2;pointer-events:none}
@@ -183,8 +183,10 @@ button:focus-visible,a:focus-visible{outline:1px solid #20260E;outline-offset:3p
   .dock__name{font-size:17px}
   .glabel{max-width:29vw;white-space:normal;line-height:1.5;font-size:10px}
 }
-@media (max-width:809px){.loop__title{font-size:33px;line-height:1.04}.glabel{font-size:9.5px;max-width:23vw}}
+@media (max-width:809px){.loop__title{font-size:25px;line-height:1.06}.glabel{font-size:9.5px;max-width:23vw}}
 .slip__back{position:absolute;top:14px;left:14px;min-height:30px;padding:0 10px;font-size:11px;z-index:2}
+@media (max-width:809px){.slip{top:0;right:0;bottom:0;width:54vw;max-height:none;transform:translateX(106%);padding:16px 14px 20px;border-left:1px dashed rgba(32,38,14,.35)}.slip.open{transform:translateX(0)}.slip__back{display:none}.slip__brand{font-size:17px}.focus__inner{padding-right:calc(54vw + 6px)}.focus__nav{right:calc(54vw + 12px)}.ritem__sizes{margin-left:0}.ritem__add{margin-left:0}.focus__fig{height:auto;width:100%;max-height:80%}.focus__meta{top:calc(var(--bar-h) + 62px);bottom:auto;left:16px}.focus__nav{left:12px;right:auto;bottom:14px}.focus__name{font-size:19px;line-height:1.12}.focus__dots .tag__tip{display:none}}
+.loop{pointer-events:none}
 .slip__dm{display:flex;justify-content:center;text-decoration:none;background:#3F4D10;color:#FBF8EE;border-style:solid;margin-top:8px}</style>
 </head>
 <body>
