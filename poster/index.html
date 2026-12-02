@@ -2,32 +2,161 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>SAANJHYA — Poster Hero</title>
+<title>SAANJHYA — hero (CODE-style adaptation)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Plus+Jakarta+Sans:wght@500;600;800&display=swap" rel="stylesheet">
 <style>
   * { margin:0; padding:0; box-sizing:border-box; }
-  html,body { height:100%; }
-  body {
-    /* the video's own sage ramp, sampled from its frame, so the frame melts into the page */
-    background:linear-gradient(180deg, #A9B8A1 0%, #8FA287 45%, #74836B 100%);
-    overflow:hidden;
-  }
-  .hero { position:fixed; inset:0; }
-  .hero video {
-    position:absolute; inset:0; width:100%; height:100%;
-    object-fit:contain; pointer-events:none;
-    /* melt the frame's top and bottom edges into the page — no rectangle seam */
-    -webkit-mask-image:linear-gradient(180deg, transparent 0, #000 5%, #000 95%, transparent 100%);
-    mask-image:linear-gradient(180deg, transparent 0, #000 5%, #000 95%, transparent 100%);
-  }
+  html, body { height:100%; }
+  body { background:#DADADA; display:flex; align-items:center; justify-content:center;
+    font-family:'Plus Jakarta Sans','Helvetica Neue',Arial,sans-serif; overflow:hidden; }
+  .stage { position:relative; width:min(96vw, 170.7vh); aspect-ratio:16/9; overflow:hidden;
+    background:#FBFBF9; box-shadow:0 30px 80px rgba(0,0,0,.18); container-type:inline-size; }
+  .push { position:absolute; inset:0; will-change:transform; }
+  .grid-v, .grid-h { position:absolute; z-index:0; }
+  .grid-v { top:0; bottom:0; width:0; border-left:2px dashed rgba(0,0,0,.16); }
+  .grid-h { left:0; right:0; height:0; border-top:2px dashed rgba(0,0,0,.16); }
+  .word { position:absolute; z-index:1; left:0; right:0; top:17%; text-align:center;
+    font-family:'Archivo Black','Arial Black',sans-serif; font-size:18.4cqw; line-height:.95;
+    letter-spacing:-.015em; color:#0B0B0B; white-space:nowrap; }
+  .word span { display:inline-block; opacity:0; }
+  #shirtWrap { position:absolute; z-index:2; left:50%; top:-7%; transform:translateX(-50%);
+    width:122%; aspect-ratio:16/9; opacity:0; will-change:filter,opacity; }
+  #shirtWrap video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .logo { position:absolute; z-index:5; left:4.4%; top:4.4%; display:flex; align-items:center; gap:.7cqw; opacity:0; }
+  .logo .mk { width:2.5cqw; height:2.5cqw; border-radius:50%; background:#0B0B0B; color:#FBFBF9;
+    display:flex; align-items:center; justify-content:center; font-family:Georgia,serif; font-style:italic; font-size:1.5cqw; }
+  .logo .nm { font-weight:800; font-size:1.45cqw; letter-spacing:.14em; color:#0B0B0B; }
+  .burger { position:absolute; z-index:5; right:3.4%; top:3.8%; width:3.3cqw; height:3.3cqw; border-radius:50%;
+    background:#0B0B0B; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.32cqw; opacity:0; }
+  .burger i { display:block; width:1.35cqw; height:2.5px; background:#FBFBF9; }
+  .glyphs { position:absolute; z-index:5; left:1.9%; top:33%; display:flex; align-items:center; gap:.8cqw; opacity:0; }
+  .glyphs .dia { width:1.45cqw; height:1.45cqw; background:#0B0B0B; transform:rotate(45deg); }
+  .glyphs .ring2 { width:.85cqw; height:.85cqw; border:2.5px solid #0B0B0B; border-radius:50%; }
+  .side { position:absolute; z-index:5; right:2.1%; writing-mode:vertical-rl; transform:rotate(180deg);
+    font-size:.82cqw; font-weight:600; letter-spacing:.34em; color:#141414; opacity:0; }
+  .sideA { top:26%; } .sideB { top:47%; font-weight:800; }
+  .badge { position:absolute; z-index:6; right:12.5%; bottom:15.5%; width:10.6cqw; height:10.6cqw; border-radius:50%;
+    background:#E84393; border:3.5px solid #0B0B0B; color:#FFF6E9; transform:rotate(-8deg) scale(0);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Archivo Black','Arial Black',sans-serif; font-size:4.4cqw; }
+  .cta { position:absolute; z-index:6; left:4.4%; bottom:5.2%; display:flex; align-items:center; gap:.9cqw; opacity:0; }
+  .cta .circ { width:3.3cqw; height:3.3cqw; border-radius:50%; border:2px solid #0B0B0B;
+    display:flex; align-items:center; justify-content:center; }
+  .cta .pill { background:#0B0B0B; color:#FBFBF9; font-weight:600; font-size:1.05cqw; letter-spacing:.04em;
+    padding:1cqw 1.9cqw; border-radius:3cqw; }
+  .tris { position:absolute; z-index:5; right:3.5%; bottom:4.6%; color:#0B0B0B; font-size:.78cqw;
+    line-height:1.25; text-align:center; opacity:0; }
+  #intro { position:absolute; inset:0; z-index:20; background:#FBFBF9; display:flex; align-items:center; justify-content:center; }
+  #intro .mark { position:relative; width:8.5cqw; height:8.5cqw; }
+  #intro .brk { position:absolute; font-family:Georgia,serif; font-size:4.2cqw; color:#0B0B0B; opacity:0; line-height:1; }
+  #intro .bl { left:-3.1cqw; top:50%; transform:translateY(-50%); } #intro .br { right:-3.1cqw; top:50%; transform:translateY(-50%); }
+  #intro .ln { position:absolute; top:50%; width:15cqw; height:2px; background:rgba(0,0,0,.55); }
+  #intro .lnL { right:100%; margin-right:5.2cqw; transform-origin:right center; }
+  #intro .lnR { left:100%; margin-left:5.2cqw; transform-origin:left center; }
+  #again { position:absolute; right:3.4%; bottom:10.5%; z-index:30; border:none;
+    background:#0B0B0B; color:#FBFBF9; font:600 .95cqw 'Plus Jakarta Sans',sans-serif; letter-spacing:.14em;
+    padding:.85cqw 1.6cqw; border-radius:3cqw; cursor:pointer; opacity:0; box-shadow:0 10px 26px rgba(0,0,0,.22); }
 </style>
 </head>
 <body>
-<div class="hero">
-  <video autoplay muted loop playsinline preload="auto" poster="poster.jpg">
-    <source src="hero.webm" type="video/webm">
-    <source src="hero.mp4" type="video/mp4">
-  </video>
+<div class="stage" id="stage">
+  <div class="push" id="push">
+    <div class="grid-v" style="left:21%"></div>
+    <div class="grid-v" style="left:86.5%"></div>
+    <div class="grid-h" style="top:17.5%"></div>
+    <div class="grid-h" style="top:71.5%"></div>
+
+    <div class="word" id="word"><span>S</span><span>A</span><span>A</span><span>N</span><span>J</span><span>H</span><span>Y</span><span>A</span></div>
+
+    <div id="shirtWrap">
+      <video id="vA" muted playsinline preload="auto" src="shirtWalk.webm"></video>
+    </div>
+
+    <div class="logo"><span class="mk">S</span><span class="nm">SAANJHYA</span></div>
+    <div class="burger"><i></i><i></i><i></i></div>
+    <div class="glyphs"><span class="dia"></span><span class="ring2"></span></div>
+    <div class="side sideA">CATALOGUE</div>
+    <div class="side sideB">THE LEMON EDIT</div>
+    <div class="badge" id="badge">01</div>
+    <div class="cta">
+      <span class="circ"><svg width="46%" height="46%" viewBox="0 0 24 24" fill="none" stroke="#0B0B0B" stroke-width="2"><path d="M12 2 L21 7 V17 L12 22 L3 17 V7 Z"/><path d="M3 7 L12 12 L21 7 M12 12 V22"/></svg></span>
+      <span class="pill">Explore the Edit &#8599;</span>
+    </div>
+    <div class="tris">&#9650;<br>&#9650;<br>&#9650;</div>
+  </div>
+
+  <div id="intro">
+    <div class="mark">
+      <svg viewBox="0 0 100 100" width="100%" height="100%">
+        <g fill="none" stroke="#0B0B0B" stroke-width="4">
+          <path class="petal" d="M50 8 C66 26 66 44 50 56 C34 44 34 26 50 8 Z"/>
+          <path class="petal" d="M92 50 C74 66 56 66 44 50 C56 34 74 34 92 50 Z"/>
+          <path class="petal" d="M50 92 C34 74 34 56 50 44 C66 56 66 74 50 92 Z"/>
+          <path class="petal" d="M8 50 C26 34 44 34 56 50 C44 66 26 66 8 50 Z"/>
+        </g>
+      </svg>
+      <span class="brk bl">[</span><span class="brk br">]</span>
+      <span class="ln lnL"></span><span class="ln lnR"></span>
+    </div>
+  </div>
+  <button id="again">&#8635; PLAY AGAIN</button>
 </div>
+
+<script src="gsap.min.js"></script>
+<script>
+(function () {
+  var film = document.getElementById('vA');
+  var pushTween = null;
+  function startFilm() {
+    try { film.currentTime = 0; } catch (e) {}
+    var pr = film.play(); if (pr) pr.catch(function(){});
+  }
+  /* the film plays once: walk in, press the screen, walk back — then it stops.
+     The corner button pulses once when it ends. */
+  film.addEventListener('ended', function () {
+    gsap.fromTo('#again', { scale: 1 }, { scale: 1.09, duration: 0.28, yoyo: true, repeat: 3, ease: 'sine.inOut' });
+  });
+  film.addEventListener('loadeddata', function () {
+    try {
+      var c = document.createElement('canvas'); c.width = 64; c.height = 36;
+      var x = c.getContext('2d', { willReadFrequently: true });
+      x.drawImage(film, 0, 0, 64, 36);
+      if (x.getImageData(2, 2, 1, 1).data[3] > 12) { film.src = 'shirtWalk-baked.mp4'; }
+    } catch (e) {}
+  }, { once: true });
+
+  gsap.set('.petal', { opacity: 0, scale: 0.6, transformOrigin: '50% 50%' });
+  gsap.set('.ln', { scaleX: 0 });
+  var tl = gsap.timeline({ defaults: { ease: 'power2.out' } });
+  window.__tl = tl;
+  tl.to('.petal', { opacity: 1, scale: 1, duration: 0.5, stagger: 0.12 }, 0.15)
+    .to('.ln', { scaleX: 1, duration: 0.65, ease: 'power2.inOut' }, 0.5)
+    .to('.brk', { opacity: 1, duration: 0.35 }, 0.75)
+    .to('#intro', { autoAlpha: 0, duration: 0.5, ease: 'power1.inOut' }, 1.45)
+    .to('#word span', { opacity: 1, duration: 0.7, stagger: 0.07 }, 1.95)
+    .call(startFilm, null, 2.15)
+    .fromTo('#shirtWrap', { opacity: 0, filter: 'blur(16px)' },
+      { opacity: 1, filter: 'blur(0px)', duration: 1.4, ease: 'power2.out' }, 2.15)
+    .to('.logo', { opacity: 1, duration: 0.7 }, 3.3)
+    .to('.burger', { opacity: 1, duration: 0.7 }, 3.38)
+    .to('.glyphs', { opacity: 1, duration: 0.7 }, 3.5)
+    .to('.side', { opacity: 1, duration: 0.7, stagger: 0.1 }, 3.55)
+    .to('#badge', { scale: 1, rotate: -8, duration: 0.7, ease: 'back.out(2.2)' }, 3.7)
+    .to('.cta', { opacity: 1, duration: 0.7 }, 3.9)
+    .to('.tris', { opacity: 1, duration: 0.7 }, 4.0)
+    .to('#again', { opacity: 1, duration: 0.6 }, 4.2)
+    .call(function () {
+      if (pushTween) pushTween.kill();
+      gsap.set('#push', { scale: 1 });
+      pushTween = gsap.to('#push', { scale: 1.05, duration: 18, ease: 'sine.inOut', yoyo: true, repeat: -1 });
+    }, null, 4.4);
+  document.getElementById('again').addEventListener('click', function () {
+    film.pause();
+    try { film.currentTime = 0; } catch (e) {}
+    tl.restart();
+  });
+})();
+</script>
 </body>
 </html>
