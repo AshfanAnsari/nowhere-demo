@@ -3,116 +3,31 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>SAANJHYA — Poster Hero (video)</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<title>SAANJHYA — Poster Hero</title>
 <style>
   * { margin:0; padding:0; box-sizing:border-box; }
   html,body { height:100%; }
   body {
-    font-family:'Plus Jakarta Sans', system-ui, sans-serif;
-    background:linear-gradient(170deg, #68896B 0%, #55755A 55%, #47634C 100%);
-    color:#fff; overflow:hidden;
-    -webkit-font-smoothing:antialiased;
+    /* the video's own sage ramp, sampled from its frame, so the frame melts into the page */
+    background:linear-gradient(180deg, #A9B8A1 0%, #8FA287 45%, #74836B 100%);
+    overflow:hidden;
   }
-  .hero { position:relative; height:100dvh; display:flex; flex-direction:column; align-items:center; }
-  .outer-ghost {
-    position:absolute; top:56%; left:50%; transform:translate(-50%,-50%);
-    font-family:'Instrument Serif', Georgia, serif;
-    font-size:clamp(80px, 22vw, 210px); letter-spacing:.03em; white-space:nowrap;
-    color:rgba(255,255,255,.07); z-index:0; user-select:none; pointer-events:none;
+  .hero { position:fixed; inset:0; }
+  .hero video {
+    position:absolute; inset:0; width:100%; height:100%;
+    object-fit:contain; pointer-events:none;
+    /* melt the frame's top and bottom edges into the page — no rectangle seam */
+    -webkit-mask-image:linear-gradient(180deg, transparent 0, #000 5%, #000 95%, transparent 100%);
+    mask-image:linear-gradient(180deg, transparent 0, #000 5%, #000 95%, transparent 100%);
   }
-  .kicker {
-    margin-top:max(26px, env(safe-area-inset-top)); z-index:3;
-    font-size:11px; letter-spacing:.42em; text-transform:uppercase; font-weight:600;
-    color:rgba(255,255,255,.92); text-indent:.42em;
-  }
-  .panel-wrap { flex:1; width:100%; display:flex; align-items:center; justify-content:center; z-index:2; padding:18px 0; }
-  .panel {
-    position:relative; width:min(94vw, 980px); aspect-ratio:16/9;
-    border-radius:clamp(18px, 3vw, 30px); overflow:hidden;
-    background:linear-gradient(180deg, #739776 0%, #5A7B5D 100%);
-    box-shadow:0 30px 70px -18px rgba(20,38,24,.45), 0 4px 18px rgba(20,38,24,.25), inset 0 1px 0 rgba(255,255,255,.25);
-  }
-  .ghost {
-    position:absolute; top:13%; left:50%; transform:translateX(-50%); z-index:1;
-    font-family:'Instrument Serif', Georgia, serif;
-    font-size:clamp(44px, 9.5vw, 118px); letter-spacing:.04em; white-space:nowrap;
-    color:rgba(255,255,255,.30); user-select:none; pointer-events:none;
-  }
-  .vshadow {
-    position:absolute; left:50%; top:71%; width:44%; height:7%; z-index:1;
-    transform:translateX(-50%);
-    background:radial-gradient(50% 50% at 50% 50%, rgba(24,40,27,.40), rgba(24,40,27,0) 68%);
-    filter:blur(7px); pointer-events:none;
-    animation:breathe 5.2s ease-in-out infinite alternate;
-  }
-  @keyframes breathe { from { transform:translateX(-50%) scaleX(1); opacity:.85; } to { transform:translateX(-50%) scaleX(.88); opacity:.6; } }
-  .panel video {
-    position:absolute; inset:0; width:100%; height:100%; z-index:2;
-    object-fit:cover; pointer-events:none; transform:scale(1.3);
-  }
-  .facts { z-index:3; display:flex; align-items:flex-start; gap:26px; margin-bottom:14px; }
-  .fact { display:flex; flex-direction:column; align-items:center; gap:7px; font-size:11.5px; font-weight:500; color:rgba(255,255,255,.95); }
-  .fact svg { width:21px; height:21px; stroke:rgba(255,255,255,.95); fill:none; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round; }
-  .fact-dot { width:3px; height:3px; border-radius:50%; background:rgba(255,255,255,.7); margin-top:9px; }
-  .chev { z-index:3; margin-bottom:max(18px, env(safe-area-inset-bottom)); animation:bob 2.2s ease-in-out infinite; opacity:.9; }
-  @keyframes bob { 0%,100%{ transform:translateY(0) } 50%{ transform:translateY(6px) } }
-  @media (prefers-reduced-motion: reduce) { .vshadow, .chev { animation:none; } }
 </style>
 </head>
 <body>
 <div class="hero">
-  <div class="outer-ghost">SAANJHYA</div>
-  <div class="kicker">Hand Block Printed Shirts</div>
-  <div class="panel-wrap">
-    <div class="panel">
-      <div class="ghost">SAANJHYA</div>
-      <div class="vshadow"></div>
-      <video id="heroVideo" autoplay muted loop playsinline preload="auto" poster="poster.jpg">
-        <source src="shirt.webm" type="video/webm">
-        <source src="shirt.mp4" type="video/mp4">
-      </video>
-    </div>
-  </div>
-  <div class="facts">
-    <div class="fact">
-      <svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="9" rx="1.5"/><path d="M9 10V7a3 3 0 0 1 6 0v3M9 14.5h6"/></svg>
-      <span>Hand Block Printed</span>
-    </div>
-    <div class="fact-dot"></div>
-    <div class="fact">
-      <svg viewBox="0 0 24 24"><path d="M12 21s-6.5-5.4-6.5-10.4a6.5 6.5 0 0 1 13 0C18.5 15.6 12 21 12 21Z"/><circle cx="12" cy="10.5" r="2.2"/></svg>
-      <span>Made in India</span>
-    </div>
-    <div class="fact-dot"></div>
-    <div class="fact">
-      <svg viewBox="0 0 24 24"><circle cx="9.5" cy="10" r="3.4"/><circle cx="14.5" cy="10" r="3.4"/><circle cx="12" cy="13.5" r="3.4"/><path d="M12 17v3.2M12 20.2c-1.8.2-3-.6-3.6-1.8M12 20.2c1.8.2 3-.6 3.6-1.8"/></svg>
-      <span>100% Cotton</span>
-    </div>
-  </div>
-  <svg class="chev" width="22" height="12" viewBox="0 0 22 12"><polyline points="2,2 11,10 20,2" fill="none" stroke="rgba(255,255,255,.9)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <video autoplay muted loop playsinline preload="auto" poster="poster.jpg">
+    <source src="hero.webm" type="video/webm">
+    <source src="hero.mp4" type="video/mp4">
+  </video>
 </div>
-<script>
-(function(){
-  var v = document.getElementById('heroVideo');
-  function check(){
-    try {
-      var c = document.createElement('canvas'); c.width = 64; c.height = 36;
-      var x = c.getContext('2d', { willReadFrequently:true });
-      x.drawImage(v, 0, 0, 64, 36);
-      var d = x.getImageData(2, 2, 1, 1).data;
-      var src = (v.currentSrc || '');
-      if (src.indexOf('.webm') > -1 && d[3] === 255 && d[0] < 14 && d[1] < 14 && d[2] < 14) {
-        v.innerHTML = '';
-        var s = document.createElement('source');
-        s.src = 'shirt.mp4'; s.type = 'video/mp4';
-        v.appendChild(s); v.load(); v.play().catch(function(){});
-      }
-    } catch(e) { }
-  }
-  v.addEventListener('loadeddata', function(){ setTimeout(check, 500); });
-})();
-</script>
 </body>
 </html>
